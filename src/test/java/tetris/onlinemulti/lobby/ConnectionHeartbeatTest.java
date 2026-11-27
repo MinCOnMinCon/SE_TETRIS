@@ -48,6 +48,29 @@ class ConnectionHeartbeatTest {
     }
 
     @Test
+    void timesOutEvenWhenPingSendIsBlocked() throws InterruptedException {
+        CountDownLatch pingStarted = new CountDownLatch(1);
+        CountDownLatch releasePing = new CountDownLatch(1);
+        CountDownLatch timedOut = new CountDownLatch(1);
+        ConnectionHeartbeat heartbeat = new ConnectionHeartbeat(() -> {
+            pingStarted.countDown();
+            try {
+                releasePing.await();
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+            }
+        }, () -> {}, timedOut::countDown, 10, 70);
+        try {
+            heartbeat.start();
+            assertTrue(pingStarted.await(1, TimeUnit.SECONDS));
+            assertTrue(timedOut.await(1, TimeUnit.SECONDS));
+        } finally {
+            releasePing.countDown();
+            heartbeat.close();
+        }
+    }
+
+    @Test
     void measuresLatencyWhenPongArrives() throws InterruptedException {
         PingLatency pingLatency = new PingLatency();
         AtomicReference<String> latencyText = new AtomicReference<>();
