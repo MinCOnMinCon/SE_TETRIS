@@ -98,9 +98,14 @@ class OnlineLobbyScreenTest {
             client.getActionButton().fire();
             assertEquals("준비중", client.getClientStatusText());
 
-            client.setOnReady(() -> {});
+            client.setOnReady(ready -> {});
             client.getActionButton().fire();
             assertEquals("준비완료", client.getClientStatusText());
+            assertEquals("준비 취소", client.getActionButton().getText());
+
+            client.getActionButton().fire();
+            assertEquals("준비중", client.getClientStatusText());
+            assertEquals("준비하기", client.getActionButton().getText());
 
             client.showMode(GameMode.TIMELIMIT);
             assertEquals(GameMode.TIMELIMIT, client.getModeCombo().getValue());
@@ -128,7 +133,7 @@ class OnlineLobbyScreenTest {
     }
 
     @Test
-    void clientReadyReachesServerLobby() throws Exception {
+    void clientReadyAndUnreadyReachServerLobby() throws Exception {
         OnlineLobbyScreen[] screens = new OnlineLobbyScreen[2];
         OnlineLobbyServer[] servers = new OnlineLobbyServer[1];
         runOnFxThread(() -> {
@@ -145,7 +150,13 @@ class OnlineLobbyScreenTest {
         try {
             client.connect();
             runOnFxThread(() -> {
-                screens[1].setOnReady(client::sendReady);
+                screens[1].setOnReady(ready -> {
+                    if (ready) {
+                        client.sendReady();
+                    } else {
+                        client.sendUnready();
+                    }
+                });
                 screens[1].getActionButton().fire();
             });
             assertTrue(waitUntil(() -> {
@@ -153,6 +164,16 @@ class OnlineLobbyScreenTest {
                     return readOnFx(() -> ("준비완료".equals(screens[0].getClientStatusText())
                             && !screens[0].getActionButton().isDisabled()
                             && screens[1].getModeCombo().getValue() == GameMode.ITEM));
+                } catch (Exception exception) {
+                    return false;
+                }
+            }));
+            runOnFxThread(() -> screens[1].getActionButton().fire());
+            assertTrue(waitUntil(() -> {
+                try {
+                    return readOnFx(() -> ("준비중".equals(screens[0].getClientStatusText())
+                            && screens[0].getActionButton().isDisabled()
+                            && "준비하기".equals(screens[1].getActionButton().getText())));
                 } catch (Exception exception) {
                     return false;
                 }

@@ -162,6 +162,8 @@ public final class OnlineLobbyServer implements AutoCloseable {
                 }
                 if ("READY".equals(line)) {
                     Platform.runLater(() -> lobby.setClientReady(true));
+                } else if ("UNREADY".equals(line)) {
+                    Platform.runLater(() -> lobby.setClientReady(false));
                 } else if (line.startsWith("CHAT ")) {
                     String message = line.substring("CHAT ".length());
                     Platform.runLater(() -> channel.deliverIncomingChat(message));
