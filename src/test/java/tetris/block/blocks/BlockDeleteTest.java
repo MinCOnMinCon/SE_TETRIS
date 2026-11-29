@@ -242,6 +242,9 @@ class BlockDeleteTest {
                 itemData, nextBlocks, null, true, false, gameBoard, () -> {});
 
         board[y + 1][x].setBlock(true);
-        new BlockMove(currentBlock, score, progress).MoveDown();
+        BlockMove[] movement = new BlockMove[1];
+        movement[0] = new BlockMove(
+                currentBlock, score, progress, () -> movement[0].FinishDeleteAfterEffect(board));
+        movement[0].MoveDown();
     }
 }

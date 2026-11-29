@@ -60,51 +60,54 @@ class StartScreenTest {
 
             BorderPane root = (BorderPane) screen.showStartScreen();
             VBox buttonBox = (VBox) root.getCenter();
-            Button normalMode = (Button) buttonBox.getChildren().get(0);
-            Button itemMode = (Button) buttonBox.getChildren().get(1);
-            Button scoreBoard = (Button) buttonBox.getChildren().get(2);
-            Button settings = (Button) buttonBox.getChildren().get(3);
-            Button exit = (Button) buttonBox.getChildren().get(4);
+            Button soloPlay = (Button) buttonBox.getChildren().get(0);
+            Button localPlay = (Button) buttonBox.getChildren().get(1);
+            Button onlinePlay = (Button) buttonBox.getChildren().get(2);
+            Button scoreBoard = (Button) buttonBox.getChildren().get(3);
+            Button settings = (Button) buttonBox.getChildren().get(4);
+            Button exit = (Button) buttonBox.getChildren().get(5);
 
             assertEquals(stage, screen.getStage());
             assertEquals(scene, screen.getScene());
             assertEquals("Tetris", stage.getTitle());
             assertEquals("TETRIS", ((Label) root.getTop()).getText());
             assertEquals("↑↓ 이동   Enter 선택", ((Label) root.getBottom()).getText());
-            assertEquals("일반모드 시작", normalMode.getText());
-            assertEquals("아이템 모드 시작", itemMode.getText());
-            assertEquals("스코어 보드", scoreBoard.getText());
-            assertEquals("설정", settings.getText());
-            assertEquals("게임 종료", exit.getText());
-            assertEquals(180, normalMode.getPrefWidth());
-            assertEquals(50, normalMode.getPrefHeight());
-            assertTrue(normalMode.getStyle().contains("#4da3ff"));
-            assertTrue(itemMode.getStyle().contains("#dcdcdc"));
+            assertEquals("Solo play", soloPlay.getText());
+            assertEquals("Local multiplay", localPlay.getText());
+            assertEquals("Online multiplay", onlinePlay.getText());
+            assertEquals("Scoreboard", scoreBoard.getText());
+            assertEquals("Settings", settings.getText());
+            assertEquals("Exit", exit.getText());
+            assertEquals(180, soloPlay.getPrefWidth());
+            assertEquals(50, soloPlay.getPrefHeight());
+            assertTrue(soloPlay.getStyle().contains("#4da3ff"));
+            assertTrue(localPlay.getStyle().contains("#dcdcdc"));
 
             fireKey(root, KeyCode.UP);
             fireKey(root, KeyCode.DOWN);
             fireKey(root, KeyCode.UP);
             fireKey(root, KeyCode.ENTER);
 
-            assertTrue(normalMode.getStyle().contains("#4da3ff"));
+            assertTrue(soloPlay.getStyle().contains("#4da3ff"));
             assertEquals(0, selected[0]);
 
             scoreBoard.getOnMouseEntered().handle(null);
             fireKey(root, KeyCode.ENTER);
-            itemMode.fire();
+            onlinePlay.fire();
+            localPlay.fire();
             settings.fire();
 
-            assertEquals(3, selected[0]);
+            assertEquals(4, selected[0]);
             assertTrue(scoreBoard.getStyle().contains("#4da3ff"));
 
             fireKey(root, KeyCode.DOWN);
             fireKey(root, KeyCode.DOWN);
             assertTrue(exit.getStyle().contains("#4da3ff"));
-            assertEquals(3, selected[0]);
+            assertEquals(4, selected[0]);
 
             screen.resetSelection();
 
-            assertTrue(normalMode.getStyle().contains("#4da3ff"));
+            assertTrue(soloPlay.getStyle().contains("#4da3ff"));
             assertTrue(exit.getStyle().contains("#dcdcdc"));
         });
     }

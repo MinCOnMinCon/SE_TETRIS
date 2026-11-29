@@ -21,6 +21,7 @@ public final class RemotePlayerView {
     private long stateInputId;
     
     private boolean lineClearEffectRunning;
+    private boolean holdLastEffectFrame;
     private double effectRemainingMs;
     private int[] clearedRows = new int[0];
     private long lastEffectId = -1;
@@ -49,6 +50,7 @@ public final class RemotePlayerView {
             Objects.requireNonNull(clearedRows, "clearedRows must not be null during an effect");
         }
 
+        holdLastEffectFrame = false;
 
         // 상대의 블럭을 내 컬러모드에 맞게 색칠하기 위해 블럭에 컬러모드를 내껄로 다 설정한다.
         for (BoardElement[] row : state.board()) {
@@ -88,14 +90,20 @@ public final class RemotePlayerView {
             throw new IllegalArgumentException("deltaTimeMs must be finite and not negative");
         }
         if (!lineClearEffectRunning) {
-            renderer.UpdateRoot(state);
+            if (!holdLastEffectFrame) {
+                renderer.UpdateRoot(state);
+            }
             return stateInputId;
         }
 
         effectRemainingMs -= deltaTimeMs;
-        int elapsedMs = (int) (LINE_CLEAR_EFFECT_DURATION_MS - effectRemainingMs);
+        boolean effectFinished = effectRemainingMs <= 0;
+        int elapsedMs = effectFinished
+                ? LINE_CLEAR_EFFECT_DURATION_MS - 1
+                : (int) (LINE_CLEAR_EFFECT_DURATION_MS - effectRemainingMs);
         renderer.DrawLineClearEffect(clearedRows, elapsedMs);
-        lineClearEffectRunning = effectRemainingMs > 0;
+        lineClearEffectRunning = !effectFinished;
+        holdLastEffectFrame = effectFinished;
         return 0;
     }
 

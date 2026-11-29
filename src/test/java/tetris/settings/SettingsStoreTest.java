@@ -168,7 +168,7 @@ class SettingsStoreTest {
         assertEquals(KeyCode.G, solo.keyBindings().get(ActionType.MOVE_LEFT).get(0));
         assertEquals(KeyCode.G, online.keyBindings().get(ActionType.MOVE_LEFT).get(0));
         assertEquals(1, solo.playerKeyBindings().size());
-        assertEquals(KeyCode.LEFT, local.playerKeyBindings().get(0).get(ActionType.MOVE_LEFT).get(0));
+        assertEquals(KeyCode.A, local.playerKeyBindings().get(0).get(ActionType.MOVE_LEFT).get(0));
         assertEquals(KeyCode.J, local.playerKeyBindings().get(1).get(ActionType.MOVE_LEFT).get(0));
         assertEquals(KeyCode.P, local.playerKeyBindings().get(0).get(ActionType.PAUSE).get(0));
         assertEquals(KeyCode.P, local.playerKeyBindings().get(1).get(ActionType.PAUSE).get(0));
