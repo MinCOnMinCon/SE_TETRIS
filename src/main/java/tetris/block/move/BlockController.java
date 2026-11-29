@@ -107,8 +107,27 @@ public class BlockController {
             rotatedShape = RotateLeft(originalShape);
         }
         tmpBlockData.SetShape(rotatedShape);
+        boolean canRotate = false;
         
         if (IsNoBlock(tmpBlockData)) {
+            canRotate = true;
+        } else {
+            for (int distance = 1; distance < 4; distance++) {
+                int x;
+                if (IsNoBlock(tmpBlockData, distance)) {
+                    x = blockData.GetX() + distance;
+                    blockData.SetX(x);
+                    canRotate = true;
+                    break;
+                } else if (IsNoBlock(tmpBlockData, -distance)) {
+                    x = blockData.GetX() - distance;
+                    blockData.SetX(x);
+                    canRotate = true;
+                    break;
+                }
+            }
+        }
+        if (canRotate) {
             blockData.SetShape(rotatedShape);
             int[] itemPos = blockData.GetItemPos();
             if (blockData.IsItem() && itemPos != null) {//만약 아이템이 있을 경우 아이템 좌표도 같이 회전
@@ -152,6 +171,13 @@ public class BlockController {
         return rotatedShape;
     }
 
+    private boolean IsNoBlock(BlockData blockData, int a) {
+        int x = blockData.GetX() + a;
+        int y = blockData.GetY();
+        BlockData tmpBlockData = new BlockData(blockData.GetShape(), x, y);
+        return IsNoBlock(tmpBlockData);
+    }
+
     private boolean IsNoBlock(BlockData blockData) {
         int x = blockData.GetX();
         int y = blockData.GetY();
@@ -162,7 +188,7 @@ public class BlockController {
             int i = coord[0];
             int j = coord[1];
 
-            int newX = x + j; // 좌(-1), 우(1), 아래(0)
+            int newX = x + j;
             int newY = y + i;
 
             // 1. 보드 경계선(벽, 바닥) 충돌 체크
