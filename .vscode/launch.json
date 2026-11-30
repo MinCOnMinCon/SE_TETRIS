@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GameSceneTest",
+            "request": "launch",
+            "mainClass": "tetris.directtest.GameSceneTest",
+            "projectName": "SE_TETRIS"
+        },
+        {
+            "type": "java",
             "name": "OnlineMultiScreenTest",
             "request": "launch",
             "mainClass": "tetris.test.OnlineMultiScreenTest",
