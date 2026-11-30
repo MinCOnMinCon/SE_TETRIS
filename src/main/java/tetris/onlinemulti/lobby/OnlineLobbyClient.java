@@ -110,6 +110,11 @@ public final class OnlineLobbyClient implements AutoCloseable {
         lobby.addAnnouncementMessage("준비를 완료했습니다.");
     }
 
+    public void sendUnready() {
+        channel.sendLine("UNREADY");
+        lobby.addAnnouncementMessage("준비를 취소했습니다.");
+    }
+
     public void setNetworkPayloadHandler(Consumer<String> handler) {
         channel.setNetworkPayloadHandler(handler);
     }
