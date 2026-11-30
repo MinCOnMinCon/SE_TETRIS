@@ -48,7 +48,7 @@ public final class OnlineLobbyScreen {
     private boolean clientReady;
     private Consumer<GameMode> onModeChanged;
     private Consumer<String> onChat;
-    private Runnable onReady;
+    private Consumer<Boolean> onReadyChanged;
     private Runnable onStart;
 
     private final Label clientStatus = new Label();
@@ -106,8 +106,8 @@ public final class OnlineLobbyScreen {
         this.onChat = onChat;
     }
 
-    public void setOnReady(Runnable onReady) {
-        this.onReady = onReady;
+    public void setOnReady(Consumer<Boolean> onReadyChanged) {
+        this.onReadyChanged = onReadyChanged;
     }
 
     public void setOnStart(Runnable onStart) {
@@ -328,11 +328,12 @@ public final class OnlineLobbyScreen {
                 return;
             }
             if (role == Role.CLIENT) {
-                if (onReady == null) {
+                if (onReadyChanged == null) {
                     return;
                 }
-                setClientReady(true);
-                onReady.run();
+                boolean nextReady = !clientReady;
+                setClientReady(nextReady);
+                onReadyChanged.accept(nextReady);
                 return;
             }
             clearMessages();
@@ -370,6 +371,7 @@ public final class OnlineLobbyScreen {
     private void refreshActionButton() {
         actionButton.setStyle(START_BUTTON_STYLE);
         if (role == Role.CLIENT) {
+            actionButton.setText(clientReady ? "준비 취소" : "준비하기");
             actionButton.setDisable(false);
             actionButton.setOpacity(1);
             return;

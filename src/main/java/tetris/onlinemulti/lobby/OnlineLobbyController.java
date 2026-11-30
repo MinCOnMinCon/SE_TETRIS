@@ -60,7 +60,13 @@ public final class OnlineLobbyController implements AutoCloseable {
         lobby = clientLobby;
         client = newClient;
         newClient.setOnMatchStart(onMatchStart);
-        clientLobby.setOnReady(newClient::sendReady);
+        clientLobby.setOnReady(ready -> {
+            if (ready) {
+                newClient.sendReady();
+            } else {
+                newClient.sendUnready();
+            }
+        });
 
         Thread connectThread = new Thread(() -> {
             try {
