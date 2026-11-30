@@ -1,4 +1,4 @@
-package tetris.test;
+package tetris.directtest;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
