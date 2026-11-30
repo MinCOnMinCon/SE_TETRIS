@@ -9,9 +9,10 @@ class ColorTypeConverterTest {
     @Test
     void convertsEnumUsingTheSelectedColorMode() {
         assertEquals(Color.CYAN, ColorTypeConverter.ConvertEnumToColor(ColorType.BlockI, 0));
-        assertEquals(Color.rgb(135, 206, 235),
+        assertEquals(Color.web("#56B4E9"),
                 ColorTypeConverter.ConvertEnumToColor(ColorType.BlockI, 1));
-        assertEquals(Color.BLUE, ColorTypeConverter.ConvertEnumToColor(ColorType.BlockI, 2));
+        assertEquals(Color.web("#67E6E4"),
+                ColorTypeConverter.ConvertEnumToColor(ColorType.BlockI, 2));
         assertEquals(Color.BLACK,
                 ColorTypeConverter.ConvertEnumToColor(ColorType.NONE, 0));
     }

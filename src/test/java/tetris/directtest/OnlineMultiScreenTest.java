@@ -87,10 +87,12 @@ public class OnlineMultiScreenTest {
 
             String host = "127.0.0.1:" + server.getPort();
             client = new OnlineLobbyClient(host, clientLobby);
-            // 테스트용: 현재 서버에 READY 수신 처리가 없어 같은 프로세스의 호스트 화면에 준비 상태를 반영한다.
-            clientLobby.setOnReady(() -> {
-                client.sendReady();
-                serverLobby.setClientReady(true);
+            clientLobby.setOnReady(ready -> {
+                if (ready) {
+                    client.sendReady();
+                } else {
+                    client.sendUnready();
+                }
             });
             // 테스트용: 게스트가 START를 받으면 같은 클라이언트 연결로 경기 화면을 연다.
             client.setOnMatchStart(() -> {

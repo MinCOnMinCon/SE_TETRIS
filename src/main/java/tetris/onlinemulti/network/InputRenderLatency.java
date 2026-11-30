@@ -47,9 +47,11 @@ public class InputRenderLatency {
                 pending.remove();
             } else {
                 long elapsedNanos = receivedNanos - input.getValue();
-                double latencyMs = elapsedNanos / 1_000_000.0 - pingRttMs / 2.0;
-                if (pingRttMs >= 0  && latencyMs >= 0) {
-                    latestLatencyMs = OptionalDouble.of(latencyMs); // latencyMs를 최신 레이턴시 ms로 지정
+                if (elapsedNanos < ACK_TIMEOUT_NANOS && elapsedNanos >= 0 && pingRttMs >= 0) {
+                    double latencyMs = elapsedNanos / 1_000_000.0 - pingRttMs / 2.0;
+                    if (latencyMs >= 0) {
+                        latestLatencyMs = OptionalDouble.of(latencyMs);
+                    }
                 }
                 latestLatencyMs.ifPresent(value -> System.out.printf("입력 반영 지연: %.2f ms%n", value));
                 pending.remove();
