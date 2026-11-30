@@ -1,4 +1,4 @@
-package tetris.test;
+package tetris.directtest;
 
 import java.util.Locale;
 import java.util.Random;

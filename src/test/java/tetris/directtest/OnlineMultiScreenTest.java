@@ -1,4 +1,4 @@
-package tetris.test;
+package tetris.directtest;
 
 import java.io.IOException;
 import java.util.Objects;

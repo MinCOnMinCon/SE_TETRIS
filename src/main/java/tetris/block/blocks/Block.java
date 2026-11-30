@@ -25,7 +25,7 @@ public class Block {
     }
 
     public BlockData GetBlockL(int colorMode) {
-        return new BlockData(shapePalette.GetShapeL(), ColorType.BlockL, colorMode, PatternType.DIAGONAL_UP);
+        return new BlockData(shapePalette.GetShapeL(), ColorType.BlockL, colorMode, PatternType.CIRCLE);
     }
 
     public BlockData GetBlockO(int colorMode) {
@@ -33,7 +33,7 @@ public class Block {
     }
 
     public BlockData GetBlockS(int colorMode) {
-        return new BlockData(shapePalette.GetShapeS(), ColorType.BlockS, colorMode, PatternType.DIAGONAL_DOWN);
+        return new BlockData(shapePalette.GetShapeS(), ColorType.BlockS, colorMode, PatternType.DIAMOND);
     }
 
     public BlockData GetBlockT(int colorMode) {

@@ -8,16 +8,11 @@ import tetris.block.data.PatternType;
 public class BlockPatternRenderer {
     public void DrawPattern(GraphicsContext graphicsContext, PatternType patternType,
             double x, double y, double side, Color blockColor) {
-        if (side <= 0 || patternType == null || patternType == PatternType.NONE) return;
+        if (graphicsContext == null || blockColor == null || side <= 0
+                || patternType == null || patternType == PatternType.NONE) return;
 
         graphicsContext.save();
         try {
-            // 칸 안쪽만 그려서 인접한 칸이나 테두리를 침범하지 않는다.
-            graphicsContext.beginPath();
-            graphicsContext.rect(x + side * 0.1, y + side * 0.1, side * 0.8, side * 0.8);
-            graphicsContext.clip();
-            graphicsContext.beginPath();
-
             double brightness = 0.299 * blockColor.getRed()
                     + 0.587 * blockColor.getGreen() + 0.114 * blockColor.getBlue();
             Color contrastColor = brightness >= 0.5 ? Color.BLACK : Color.WHITE;
@@ -39,19 +34,19 @@ public class BlockPatternRenderer {
                 case GRID:
                     DrawStripes(graphicsContext, x, y, side, true, true);
                     break;
-                case DIAGONAL_UP:
-                case DIAGONAL_DOWN:
-                    for (int i = -3; i <= 3; i++) {
-                        double offset = i * 0.3;
-                        if (patternType == PatternType.DIAGONAL_UP) {
-                            graphicsContext.strokeLine(x + offset * side, y + side,
-                                    x + (offset + 1) * side, y);
-                        } else {
-                            graphicsContext.strokeLine(x + offset * side, y,
-                                    x + (offset + 1) * side, y + side);
-                        }
-                    }
+                case CIRCLE:
+                    graphicsContext.strokeOval(x + side * 0.2, y + side * 0.2, side * 0.6, side * 0.6);
                     break;
+                case DIAMOND: {
+                    double centerX = x + side * 0.5;
+                    double centerY = y + side * 0.5;
+                    double halfDiagonal = side * 0.3;
+                    graphicsContext.strokePolygon(
+                            new double[] { centerX, centerX + halfDiagonal, centerX, centerX - halfDiagonal },
+                            new double[] { centerY - halfDiagonal, centerY, centerY + halfDiagonal, centerY },
+                            4);
+                    break;
+                }
                 case CHECKERBOARD:
                     for (int row = 0; row < 4; row++) {
                         for (int col = 0; col < 4; col++) {
