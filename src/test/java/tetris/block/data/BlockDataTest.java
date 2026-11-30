@@ -19,7 +19,7 @@ class BlockDataTest {
         assertSame(shape, data.GetShape());
         assertEquals(ColorType.BlockI, data.GetColorType());
         assertEquals(2, data.GetColorMode());
-        assertEquals(Color.BLUE, data.GetColor());
+        assertEquals(Color.web("#67E6E4"), data.GetColor());
         assertEquals(4, data.GetX());
         assertEquals(5, data.GetY());
         assertFalse(data.IsItem());
