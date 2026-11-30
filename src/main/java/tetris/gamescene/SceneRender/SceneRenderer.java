@@ -246,6 +246,17 @@ public class SceneRenderer  {
         }
         
     }
+    public void UpdateRootNoCurrent(SceneRenderState state){ // 게임 씬 업데이트
+        Objects.requireNonNull(state, "state must not be null");
+        UpdateBoardCanvas(state.board(), null);
+        UpdateBlockQueueCanvas(state.blockQueue());
+        UpdateBlockHoldingCanvas(state.blockHolding());
+        UpdateScoreCanvas(state.score());
+        if (playMode != PlayMode.SOLO) {
+            UpdateAttackedBoard(state.versusBoard());
+        }
+        
+    }
 
 
 

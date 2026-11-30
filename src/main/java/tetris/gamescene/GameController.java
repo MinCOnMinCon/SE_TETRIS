@@ -179,7 +179,7 @@ public class GameController {
         int[] clearedRows = board.GetClearedRows();
 
         if (lineClearEffectRunning) {
-            renderer.UpdateRoot(GetRenderState());
+            renderer.UpdateRootNoCurrent(GetRenderState());
             renderer.DrawLineClearEffect(clearedRows, lineClearEffectTime);
             lineClearEffectTime += deltaTime;
 

@@ -83,6 +83,7 @@ public class BlockMove {
                     MoveFix();
                     itemX = currentBlock.GetCurrentBlock().GetX() + currentBlock.GetCurrentBlock().GetItemPos()[0];
                     BlockDelete.DeleteVEmpty(board, itemX);
+                    boardCopy(board);
                     break;
                 case DEL_AEMPTY: // 주변 공백 삭제
                     MoveFix();
